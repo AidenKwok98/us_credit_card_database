@@ -1,0 +1,1424 @@
+<!-- wp:html -->
+<style>
+    /* ===================================================
+       擠壓頁魔法 & 終極 Sticky 兼容性修復
+       =================================================== */
+    .builder-item--primary-menu,
+    .builder-item--search-icon,
+    .nv-nav-wrap {
+        display: none !important;
+    }
+
+    body, .site, #page, #content, .wrapper, .nv-single-page-wrap, main, article, .entry-content, .caylet-landing-page {
+        overflow-y: visible !important;
+        overflow-x: clip !important; 
+    }
+
+    /* ===================================================
+       主頁面底色與奢華字體 (全站暗黑奢華金配色)
+       =================================================== */
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap');
+
+    .caylet-landing-page {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        max-width: 1200px;
+        margin: 0 auto 80px auto;
+        padding: 140px 20px 0 20px; 
+        color: #cbd5e1; 
+        background-color: #070a13;
+    }
+
+    /* 雙欄網格佈局 */
+    .card-grid {
+        display: grid;
+        grid-template-columns: 340px 1fr;
+        gap: 50px;
+        align-items: flex-start; 
+    }
+
+    /* ===================================================
+       左側：懸浮操作區 (Luxury Sticky Sidebar)
+       =================================================== */
+    .card-sidebar {
+        position: -webkit-sticky !important;
+        position: sticky !important;
+        top: 100px !important; 
+        height: max-content !important; 
+        background: radial-gradient(circle at top left, #1a233a 0%, #0d121f 100%);
+        border: 1px solid rgba(191, 149, 63, 0.3); 
+        border-radius: 20px;
+        padding: 35px 25px;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.6), 0 0 15px rgba(191,149,63,0.05); 
+        text-align: center;
+        z-index: 100;
+        transition: border-color 0.3s ease;
+    }
+    
+    .card-sidebar:hover {
+        border-color: rgba(191, 149, 63, 0.6);
+    }
+
+    /* 3D 卡片炫酷懸浮效果 */
+    .sidebar-img {
+        perspective: 1000px;
+        margin-bottom: 30px;
+    }
+    .sidebar-img img {
+        width: 100%;
+        max-width: 270px;
+        height: auto;
+        border-radius: 12px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+        transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.6s ease;
+        transform-style: preserve-3d;
+    }
+    .sidebar-img img:hover {
+        transform: rotateY(8deg) rotateX(6deg) translateY(-8px) scale(1.04);
+        box-shadow: 0 25px 50px rgba(191, 149, 63, 0.3); 
+    }
+    
+    /* 核心快速數據 */
+    .quick-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 25px;
+        text-align: left;
+    }
+    .stat-item {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        padding: 14px 12px;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        transition: background 0.3s;
+    }
+    .stat-item:hover {
+        background: rgba(255, 255, 255, 0.06);
+    }
+    .stat-label { 
+        font-size: 10px; 
+        color: #94a3b8; 
+        text-transform: uppercase; 
+        letter-spacing: 1px; 
+        margin-bottom: 6px; 
+    }
+    .stat-value { 
+        font-size: 18px; 
+        font-weight: 800; 
+        color: #ffffff; 
+    }
+    .stat-sub { 
+        font-size: 11px; 
+        color: #64748b; 
+        margin-top: 4px; 
+    }
+
+    /* 奢華流光申請按鈕 */
+    .apply-btn-main {
+        position: relative;
+        display: block;
+        background: linear-gradient(135deg, #0077DF 0%, #0056A6 100%); 
+        color: #ffffff !important;
+        padding: 18px 20px;
+        border-radius: 12px;
+        font-size: 18px;
+        font-weight: 800;
+        text-decoration: none !important;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 20px rgba(0, 111, 207, 0.4);
+        border: 1px solid #0080ff;
+    }
+    .apply-btn-main::after {
+        content: '';
+        position: absolute;
+        top: 0; left: -50%;
+        width: 200%; height: 100%;
+        background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+        transform: skewX(-25deg);
+        transition: 0.75s;
+        opacity: 0;
+    }
+    .apply-btn-main:hover::after {
+        left: 125%;
+        opacity: 1;
+    }
+    .apply-btn-main:hover {
+        background: linear-gradient(135deg, #0088FF 0%, #006FCF 100%); 
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(0, 111, 207, 0.7);
+        border-color: #3399ff;
+    }
+    .apply-btn-main span { 
+        display: block; 
+        font-size: 12px; 
+        font-weight: 500; 
+        opacity: 0.85; 
+        margin-top: 3px; 
+        letter-spacing: 0.5px;
+    }
+
+    .compliance-links { 
+        margin-top: 18px; 
+        font-size: 12px; 
+        color: #64748b; 
+    }
+    .compliance-links a { 
+        color: #94a3b8; 
+        text-decoration: none; 
+        transition: color 0.2s; 
+    }
+    .compliance-links a:hover { 
+        color: #fcf6ba; 
+        text-decoration: underline; 
+    }
+
+    /* ===================================================
+       右側：詳細內容區 (Content Area)
+       =================================================== */
+    .card-content { padding-top: 10px; }
+    
+    .card-title-group {
+        margin-bottom: 35px;
+    }
+    .card-title-en { 
+        font-family: 'Cinzel', serif;
+        font-size: 38px; 
+        font-weight: 700; 
+        color: #ffffff; 
+        line-height: 1.2; 
+        margin: 0 0 8px 0; 
+        background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .card-title-cn { 
+        font-size: 20px; 
+        font-weight: 500; 
+        color: #bf953f; 
+        letter-spacing: 2px;
+        display: block; 
+    }
+
+    /* 開卡獎勵框 (奢華金色光圈) */
+    .hero-bonus-box {
+        position: relative;
+        background: linear-gradient(135deg, #131a2b 0%, #0a0d16 100%); 
+        border: 1px solid rgba(191, 149, 63, 0.4);
+        border-left: 6px solid #bf953f; 
+        border-radius: 16px;
+        padding: 30px;
+        margin-bottom: 45px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4), inset 0 0 20px rgba(191,149,63,0.05);
+        overflow: hidden;
+    }
+    .hero-bonus-box::before {
+        content: '';
+        position: absolute;
+        top: -50px; right: -50px;
+        width: 150px; height: 150px;
+        background: radial-gradient(circle, rgba(191,149,63,0.15) 0%, rgba(191,149,63,0) 70%);
+        pointer-events: none;
+    }
+    .bonus-tag {
+        display: inline-block;
+        background: linear-gradient(135deg, rgba(191, 149, 63, 0.25) 0%, rgba(191, 149, 63, 0.1) 100%); 
+        color: #fcf6ba; 
+        padding: 5px 12px;
+        border-radius: 6px;
+        border: 1px solid rgba(191, 149, 63, 0.4);
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin-bottom: 15px;
+    }
+    .bonus-title-en { 
+        font-size: 26px; 
+        font-weight: 800; 
+        color: #ffffff; 
+        margin-bottom: 10px; 
+        line-height: 1.25; 
+    }
+    .bonus-title-cn { 
+        font-size: 16px; 
+        font-weight: 600; 
+        color: #fcf6ba; 
+        margin-bottom: 20px; 
+        line-height: 1.5; 
+    }
+    .bonus-terms { 
+        font-size: 13px; 
+        color: #94a3b8; 
+        border-top: 1px solid rgba(255, 255, 255, 0.08); 
+        padding-top: 15px; 
+        line-height: 1.6; 
+    }
+
+    /* ===================================================
+       🆕 核心模塊一：互動式點數價值估算器
+       =================================================== */
+    .calculator-section {
+        background: radial-gradient(circle at bottom right, #151b2d 0%, #0d111c 100%);
+        border: 1px solid rgba(191, 149, 63, 0.25);
+        border-radius: 16px;
+        padding: 30px;
+        margin-bottom: 45px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    }
+    .calc-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .calc-title::before {
+        content: '📊';
+        font-size: 22px;
+    }
+    .calc-subtitle {
+        font-size: 13px;
+        color: #94a3b8;
+        margin-bottom: 25px;
+    }
+    .calc-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px 40px;
+    }
+    .calc-inputs {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    .input-group {
+        display: flex;
+        flex-direction: column;
+    }
+    .input-label-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 8px;
+    }
+    .input-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #e2e8f0;
+    }
+    .input-value {
+        font-size: 14px;
+        font-weight: 700;
+        color: #bf953f;
+    }
+    /* 質感滑桿樣式 */
+    .calc-slider {
+        -webkit-appearance: none;
+        width: 100%;
+        height: 6px;
+        border-radius: 3px;
+        background: #1e293b;
+        outline: none;
+        transition: background 0.3s;
+    }
+    .calc-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #bf953f;
+        cursor: pointer;
+        border: 2px solid #ffffff;
+        box-shadow: 0 0 8px rgba(191,149,63,0.5);
+        transition: transform 0.1s;
+    }
+    .calc-slider::-webkit-slider-thumb:hover {
+        transform: scale(1.2);
+    }
+    
+    /* 估算結果面板 */
+    .calc-result-panel {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    .valuation-toggle-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .toggle-label {
+        font-size: 12px;
+        color: #94a3b8;
+    }
+    .toggle-group {
+        display: flex;
+        background: #1e293b;
+        padding: 3px;
+        border-radius: 20px;
+        border: 1px solid rgba(255,255,255,0.05);
+    }
+    .toggle-btn {
+        background: transparent;
+        border: none;
+        color: #94a3b8;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 15px;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .toggle-btn.active {
+        background: #bf953f;
+        color: #070a13;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+    
+    .result-row {
+        margin-bottom: 15px;
+    }
+    .result-label {
+        font-size: 12px;
+        color: #94a3b8;
+        margin-bottom: 4px;
+    }
+    .result-number {
+        font-family: 'Cinzel', serif;
+        font-size: 28px;
+        font-weight: 700;
+        color: #ffffff;
+    }
+    .result-number span {
+        font-size: 14px;
+        font-family: 'Inter', sans-serif;
+        color: #bf953f;
+        margin-left: 4px;
+    }
+    .total-val-row {
+        background: rgba(191, 149, 63, 0.08);
+        border: 1px solid rgba(191, 149, 63, 0.2);
+        border-radius: 8px;
+        padding: 15px;
+        text-align: center;
+        margin-top: 10px;
+    }
+    .total-val-label {
+        font-size: 11px;
+        color: #fcf6ba;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 4px;
+    }
+    .total-val-num {
+        font-size: 32px;
+        font-weight: 800;
+        color: #ffffff;
+        text-shadow: 0 0 10px rgba(191, 149, 63, 0.3);
+    }
+    .total-val-num span {
+        font-size: 16px;
+        color: #cbd5e1;
+        font-weight: 500;
+    }
+
+    /* ===================================================
+       🆕 核心模塊二：卡片升級對比表格
+       =================================================== */
+    .compare-section {
+        margin-bottom: 45px;
+    }
+    .compare-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid rgba(255,255,255,0.1);
+    }
+    .compare-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #0d121f;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .compare-table th, .compare-table td {
+        padding: 16px 20px;
+        text-align: left;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .compare-table th {
+        background: #131a2b;
+        font-size: 14px;
+        font-weight: 700;
+        color: #ffffff;
+    }
+    .compare-table td {
+        font-size: 13px;
+        color: #cbd5e1;
+    }
+    .compare-table tr:last-child td {
+        border-bottom: none;
+    }
+    .col-highlight {
+        background: rgba(191, 149, 63, 0.05);
+        border-left: 1px solid rgba(191, 149, 63, 0.15);
+        border-right: 1px solid rgba(191, 149, 63, 0.15);
+        font-weight: 600;
+    }
+    th.col-highlight {
+        background: rgba(191, 149, 63, 0.15);
+        color: #fcf6ba;
+    }
+    .check-icon {
+        color: #fcf6ba;
+        font-weight: bold;
+        margin-right: 6px;
+    }
+    .cross-icon {
+        color: #64748b;
+        margin-right: 6px;
+    }
+
+    /* ===================================================
+       🆕 核心模塊三：卡片權益分組選單 (Tab 頁簽化)
+       =================================================== */
+    .section-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.15);
+    }
+    
+    .benefits-tabs {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 25px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        padding-bottom: 12px;
+    }
+    .tab-btn {
+        background: transparent;
+        border: none;
+        color: #94a3b8;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 8px 16px;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.3s;
+    }
+    .tab-btn:hover {
+        color: #ffffff;
+    }
+    .tab-btn.active {
+        color: #fcf6ba;
+    }
+    .tab-btn.active::after {
+        content: '';
+        position: absolute;
+        bottom: -13px; left: 0;
+        width: 100%; height: 3px;
+        background: #bf953f;
+        border-radius: 2px;
+    }
+    
+    .tab-content-panel {
+        display: none;
+        animation: fadeIn 0.4s ease-in-out;
+    }
+    .tab-content-panel.active {
+        display: block;
+    }
+
+    .features-list { list-style: none; padding: 0; margin: 0; }
+    .features-list li { 
+        position: relative; 
+        padding-left: 35px; 
+        margin-bottom: 22px; 
+        background: rgba(255, 255, 255, 0.01);
+        padding: 18px 20px 18px 45px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.03);
+        transition: all 0.3s;
+    }
+    .features-list li:hover {
+        background: rgba(255, 255, 255, 0.03);
+        border-color: rgba(191, 149, 63, 0.15);
+        transform: translateX(4px);
+    }
+    .features-list li::before {
+        content: "✓";
+        position: absolute; left: 16px; top: 18px;
+        display: flex; align-items: center; justify-content: center;
+        width: 20px; height: 20px;
+        background-color: rgba(191, 149, 63, 0.15); 
+        color: #fcf6ba; 
+        border: 1px solid rgba(191, 149, 63, 0.3);
+        border-radius: 50%;
+        font-size: 11px; font-weight: bold;
+    }
+    .feat-main { display: block; font-size: 15px; font-weight: 700; color: #ffffff; margin-bottom: 6px; line-height: 1.4; } 
+    .feat-desc { display: block; font-size: 13.5px; color: #cbd5e1; line-height: 1.6; } 
+
+    /* 折疊按鈕與包裝器（保證原有功能相容） */
+    .toggle-btn-container {
+        text-align: center;
+        margin: 30px 0 40px 0;
+    }
+    .toggle-benefits-btn {
+        background-color: transparent;
+        color: #bf953f;
+        border: 1px solid #bf953f;
+        padding: 12px 30px;
+        border-radius: 30px; 
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+    .toggle-benefits-btn:hover {
+        background-color: rgba(191, 149, 63, 0.15);
+        color: #fcf6ba;
+        border-color: #fcf6ba;
+        box-shadow: 0 4px 15px rgba(191, 149, 63, 0.25);
+    }
+    .toggle-benefits-btn span {
+        font-size: 12px;
+        font-weight: 400;
+        opacity: 0.8;
+    }
+    #more-benefits-wrapper {
+        display: none;
+        animation: fadeIn 0.4s ease-in-out;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===================================================
+       🆕 核心模塊四：高階 FAQ 風琴折疊選單
+       =================================================== */
+    .faq-section {
+        margin-top: 50px;
+    }
+    .faq-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid rgba(255,255,255,0.1);
+    }
+    .faq-container {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+    .faq-item {
+        background: #0d121f;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 10px;
+        overflow: hidden;
+        transition: border-color 0.3s;
+    }
+    .faq-item:hover {
+        border-color: rgba(191, 149, 63, 0.2);
+    }
+    .faq-question {
+        padding: 18px 20px;
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        user-select: none;
+    }
+    .faq-icon {
+        font-size: 12px;
+        color: #bf953f;
+        transition: transform 0.3s;
+    }
+    .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+    }
+    .faq-answer-inner {
+        padding: 15px 20px 20px 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        font-size: 13px;
+        color: #cbd5e1;
+        line-height: 1.6;
+        white-space: normal !important;
+        word-break: break-word !important;
+    }
+    .faq-item.active .faq-icon {
+        transform: rotate(180deg);
+    }
+
+    /* 頁尾免責聲明 */
+    .page-disclaimer {
+        margin-top: 60px;
+        padding: 24px;
+        background: #0a0d16; 
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        font-size: 12px;
+        color: #64748b; 
+        line-height: 1.7;
+        text-align: justify;
+    }
+    .page-disclaimer strong {
+        color: #94a3b8; 
+    }
+
+    /* ===================================================
+       🆕 核心模塊五：手機端底部懸浮申請欄 (Sticky CTA Footer)
+       =================================================== */
+    .sticky-footer-cta {
+        position: fixed;
+        bottom: 0; left: 0;
+        width: 100%;
+        background: rgba(13, 18, 31, 0.95);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-top: 1px solid rgba(191, 149, 63, 0.3);
+        padding: 12px 20px;
+        box-sizing: border-box;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 9999;
+        transform: translateY(100%);
+        transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        box-shadow: 0 -10px 30px rgba(0,0,0,0.5);
+    }
+    .sticky-footer-cta.visible {
+        transform: translateY(0);
+    }
+    .sticky-card-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .sticky-card-img {
+        width: 50px;
+        height: auto;
+        border-radius: 4px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .sticky-offer-text {
+        display: flex;
+        flex-direction: column;
+    }
+    .sticky-title {
+        font-size: 13px;
+        font-weight: 700;
+        color: #ffffff;
+    }
+    .sticky-offer {
+        font-size: 11px;
+        color: #fcf6ba;
+        font-weight: 600;
+        margin-top: 2px;
+    }
+    .sticky-apply-btn {
+        background: linear-gradient(135deg, #0077DF 0%, #0056A6 100%);
+        color: #ffffff !important;
+        text-decoration: none !important;
+        padding: 10px 18px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 700;
+        border: 1px solid #0080ff;
+        box-shadow: 0 4px 10px rgba(0, 111, 207, 0.3);
+    }
+    .sticky-apply-btn:hover {
+        background: linear-gradient(135deg, #0088FF 0%, #006FCF 100%);
+    }
+
+    /* ===================================================
+       手機與平板響應式適配
+       =================================================== */
+    @media (max-width: 900px) {
+        .caylet-landing-page { 
+            padding-top: 100px; 
+            padding-bottom: 80px; /* 為底部懸浮欄留空間 */
+        }
+        .card-grid { 
+            grid-template-columns: 1fr; 
+            gap: 40px; 
+        }
+        .card-sidebar { 
+            position: static !important; 
+            height: auto !important; 
+            z-index: auto; 
+            box-shadow: none; 
+            border: none; 
+            padding: 0 0 10px 0; 
+            background: transparent; 
+        }
+        .sidebar-img img:hover {
+            transform: none;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+        }
+        .card-title-en { 
+            font-size: 30px; 
+        }
+        .hero-bonus-box { 
+            padding: 20px; 
+        }
+        .calc-grid {
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+        .compare-table th:nth-child(3), .compare-table td:nth-child(3) {
+            display: none; /* 在手機端隱藏次要對比欄 */
+        }
+    }
+</style>
+
+<div class="caylet-landing-page">
+    
+    <div class="card-grid">
+        
+        <!-- 左側懸浮側欄 -->
+        <div class="card-sidebar" id="main-sidebar">
+            <div class="sidebar-img">
+                <a href="https://caylet.com/all-amex-cards" class="dynamic-apply-link" target="_blank" rel="noopener noreferrer">
+                    <img src="https://caylet.com/wp-content/uploads/2026/01/american-express-gold-card.png" alt="American Express Gold Card">
+                </a>
+            </div>
+            
+            <div class="quick-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Annual Fee</span>
+                    <span class="stat-value" id="dom-annual-fee">$325</span>
+                    <span class="stat-sub">年費</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Credit Score</span>
+                    <span class="stat-value">Good - Exc.</span>
+                    <span class="stat-sub">建議信用分</span>
+                </div>
+                <div class="stat-item" style="grid-column: span 2;">
+                    <span class="stat-label">Variable APR</span>
+                    <span class="stat-value" id="dom-apr">19.49% - 28.49%</span>
+                </div>
+            </div>
+
+            <a href="https://caylet.com/all-amex-cards" class="apply-btn-main dynamic-apply-link" target="_blank" rel="noopener noreferrer" id="hero-apply-btn">
+                Apply Now 
+                <span>(立即申請)</span>
+            </a>
+
+            <div class="compliance-links">
+                <a href="https://www.americanexpress.com/us/credit-cards/card/gold-card/" target="_blank" rel="noopener noreferrer">Rates &amp; Fees</a> 
+                <span style="margin:0 5px">|</span> 
+                <a href="https://www.americanexpress.com/us/credit-cards/card/gold-card/" target="_blank" rel="noopener noreferrer">Terms Apply</a>
+            </div>
+        </div>
+
+        <!-- 右側詳細內容 -->
+        <div class="card-content">
+            <div class="card-title-group">
+                <h1 class="card-title-en">American Express® Gold Card</h1>
+                <span class="card-title-cn">美國運通金卡</span>
+            </div>
+
+            <!-- 開卡獎勵亮點區 -->
+            <div class="hero-bonus-box">
+                <span class="bonus-tag">Welcome Offer</span>
+                <div class="bonus-title-en" id="dom-bonus-title-en">Earn as high as 100,000 Membership Rewards® Points</div>
+                <div class="bonus-title-cn" id="dom-bonus-title-cn">開卡獎勵：最高可獲 100,000 MR 積分</div>
+                <div class="bonus-terms" id="dom-bonus-terms">
+                    After you spend $8,000 in purchases on your new Card within the first 6 months of Card Membership. Welcome offers vary and you may not be eligible for an offer.<br>
+                    <span style="color:#94a3b8;">(首 6 個月內消費滿 $8,000 美元。開卡獎勵因人而異，視具體資格而定，請以官網為準)</span>
+                </div>
+            </div>
+
+            <!-- 互動點數價值計算器 -->
+            <div class="calculator-section">
+                <h2 class="calc-title">Membership Rewards® 價值計算器</h2>
+                <div class="calc-subtitle">拖動滑桿，估算您一年的刷卡消費能產生多少價值：</div>
+                
+                <div class="calc-grid">
+                    <div class="calc-inputs">
+                        <div class="input-group">
+                            <div class="input-label-row">
+                                <span class="input-label" id="label-dining">全球餐廳消費 (4x 積分)</span>
+                                <span class="input-value" id="val-dining">$500/月</span>
+                            </div>
+                            <input type="range" class="calc-slider" id="slider-dining" min="0" max="3000" step="50" value="500">
+                        </div>
+                        <div class="input-group">
+                            <div class="input-label-row">
+                                <span class="input-label" id="label-supermarket">美國超市消費 (4x 積分)</span>
+                                <span class="input-value" id="val-supermarket">$400/月</span>
+                            </div>
+                            <input type="range" class="calc-slider" id="slider-supermarket" min="0" max="2000" step="50" value="400">
+                        </div>
+                        <div class="input-group">
+                            <div class="input-label-row">
+                                <span class="input-label" id="label-flights">購買機票消費 (3x 積分)</span>
+                                <span class="input-value" id="val-flights">$200/月</span>
+                            </div>
+                            <input type="range" class="calc-slider" id="slider-flights" min="0" max="2000" step="50" value="200">
+                        </div>
+                        <div class="input-group">
+                            <div class="input-label-row">
+                                <span class="input-label" id="label-hotels">預付酒店消費 (5x 積分)</span>
+                                <span class="input-value" id="val-hotels">$100/月</span>
+                            </div>
+                            <input type="range" class="calc-slider" id="slider-hotels" min="0" max="2000" step="50" value="100">
+                        </div>
+                        <div class="input-group">
+                            <div class="input-label-row">
+                                <span class="input-label" id="label-others">其他日常消費 (1x 積分)</span>
+                                <span class="input-value" id="val-others">$500/月</span>
+                            </div>
+                            <input type="range" class="calc-slider" id="slider-others" min="0" max="4000" step="50" value="500">
+                        </div>
+                    </div>
+                    
+                    <div class="calc-result-panel">
+                        <div class="valuation-toggle-row">
+                            <span class="toggle-label">點數兌換估值標準：</span>
+                            <div class="toggle-group">
+                                <button class="toggle-btn active" id="btn-val-expert" onclick="setValuation(2.0)">達人玩法 (2.0¢)</button>
+                                <button class="toggle-btn" id="btn-val-standard" onclick="setValuation(1.0)">基本兌換 (1.0¢)</button>
+                            </div>
+                        </div>
+                        
+                        <div class="result-row">
+                            <div class="result-label">每年消費累積</div>
+                            <div class="result-number" id="result-points-yearly">0 <span>Points/年</span></div>
+                        </div>
+                        
+                        <div class="result-row">
+                            <div class="result-label" id="dom-calc-total-label">首年總點數 (含 100,000 迎新禮)</div>
+                            <div class="result-number" id="result-points-total" style="color: #fcf6ba;">100,000 <span>Points</span></div>
+                        </div>
+                        
+                        <div class="total-val-row">
+                            <div class="total-val-label">首年收益總價值 (扣除年費)</div>
+                            <div class="total-val-num" id="result-usd-value">$0 <span>USD</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 卡片升級對比表格 -->
+            <div class="compare-section">
+                <h2 class="compare-title">為什麼這張卡值得進入您的錢包？</h2>
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th>福利項目</th>
+                            <th class="col-highlight">Amex Gold Card</th>
+                            <th>一般返現信用卡 (1.5%)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>迎新禮獎勵</strong></td>
+                            <td class="col-highlight"><span class="check-icon">✓</span>最高 100,000 MR 積分 (價值約 $2,000)</td>
+                            <td><span class="cross-icon">✗</span>一般約 $200 現金返還</td>
+                        </tr>
+                        <tr>
+                            <td><strong>餐飲消費回饋</strong></td>
+                            <td class="col-highlight" id="table-dining-highlight"><span class="check-icon">✓</span>全球餐廳 4x 積分 (最高約 8% 回饋)</td>
+                            <td><span class="cross-icon">✗</span>1.5% 返現</td>
+                        </tr>
+                        <tr>
+                            <td><strong>超市消費回饋</strong></td>
+                            <td class="col-highlight" id="table-grocery-highlight"><span class="check-icon">✓</span>美國超市 4x 積分 (最高約 8% 回饋)</td>
+                            <td><span class="cross-icon">✗</span>1.5% 返現</td>
+                        </tr>
+                        <tr>
+                            <td><strong>年度餐飲福利</strong></td>
+                            <td class="col-highlight"><span class="check-icon">✓</span>高達 $424 年度報銷額度 (Uber, Resy 等)</td>
+                            <td><span class="cross-icon">✗</span>無任何消費報銷</td>
+                        </tr>
+                        <tr>
+                            <td><strong>境外消費手續費</strong></td>
+                            <td class="col-highlight"><span class="check-icon">✓</span>$0 (無境外手續費)</td>
+                            <td><span class="cross-icon">✗</span>一般收取 3% 手續費</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 權益分組選單 -->
+            <div class="section-title">Rewards &amp; Everyday Benefits (刷卡回饋與日常福利)</div>
+            
+            <div class="benefits-tabs">
+                <button class="tab-btn active" onclick="switchTab(this, 'tab-everyday')">日常消費回饋</button>
+                <button class="tab-btn" onclick="switchTab(this, 'tab-credits')">年度報銷福利</button>
+                <button class="tab-btn" onclick="switchTab(this, 'tab-travel')">旅行特權與保險</button>
+            </div>
+
+            <!-- Tab 1: 日常消費回饋 -->
+            <div class="tab-content-panel active" id="tab-everyday">
+                <ul class="features-list">
+                    <li>
+                        <span class="feat-main" id="tab-dining-title">4X Points on Restaurants Worldwide</span>
+                        <span class="feat-desc" id="tab-dining-desc">全球餐廳消費享 4 倍 MR 積分 (每個日曆年上限 $50,000 美元消費，超過後為 1 倍)。</span>
+                    </li>
+                    <li>
+                        <span class="feat-main" id="tab-grocery-title">4X Points at U.S. Supermarkets</span>
+                        <span class="feat-desc" id="tab-grocery-desc">美國境內超市消費享 4 倍 MR 積分 (每個日曆年上限 $25,000 美元消費，超過後為 1 倍)。</span>
+                    </li>
+                    <li>
+                        <span class="feat-main" id="tab-hotels-title">5X Points on Prepaid Hotels</span>
+                        <span class="feat-desc" id="tab-hotels-desc">透過 AmexTravel.com 或 Amex Travel App 預訂的預付費飯店可享 5 倍 MR 積分。</span>
+                    </li>
+                    <li>
+                        <span class="feat-main" id="tab-flights-title">3X Points on Flights</span>
+                        <span class="feat-desc" id="tab-flights-desc">直接向航空公司或透過 AmexTravel.com 預訂的機票可享 3 倍 MR 積分。</span>
+                    </li>
+                    <li>
+                        <span class="feat-main">2X Points on Prepaid Car Rentals &amp; Cruises</span>
+                        <span class="feat-desc">透過 AmexTravel.com 或 Amex Travel App 預訂的預付費租車，以及透過 AmexTravel.com 預訂並付款的郵輪消費皆可享 2 倍 MR 積分。</span>
+                    </li>
+                    <li>
+                        <span class="feat-main" id="tab-others-title">1X Points on All Other Purchases</span>
+                        <span class="feat-desc" id="tab-others-desc">所有其他符合條件的日常消費均享 1 倍 MR 積分。</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Tab 2: 年度報銷福利 -->
+            <div class="tab-content-panel" id="tab-credits">
+                <ul class="features-list">
+                    <li>
+                        <span class="feat-main">$120 Dining Credit</span>
+                        <span class="feat-desc">每月可獲 $10 報銷 (全年共 $120)，適用於 Grubhub, Buffalo Wild Wings, Five Guys, The Cheesecake Factory 以及 Wonder。(需註冊)</span>
+                    </li>
+                    <li>
+                        <span class="feat-main">$120 Uber Cash</span>
+                        <span class="feat-desc">綁定卡片至 Uber 帳戶，每月發放 $10 Uber Cash (全年共 $120)，適用於美國境內 Uber 叫車或 Uber Eats 訂餐。</span>
+                    </li>
+                    <li>
+                        <span class="feat-main">$100 Resy Credit</span>
+                        <span class="feat-desc">每年最高可獲 $100 報銷 (每半年 $50)，適用於美國境內 Resy 平台上的合作餐廳消費。(需註冊)</span>
+                    </li>
+                    <li>
+                        <span class="feat-main">$84 Dunkin' Credit</span>
+                        <span class="feat-desc">每月可獲 $7 報銷 (全年共 $84)，適用於美國 Dunkin' 門市消費。(需註冊)</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Tab 3: 旅行特權與保險 -->
+            <div class="tab-content-panel" id="tab-travel">
+                <ul class="features-list">
+                    <li>
+                        <span class="feat-main">Complimentary Hertz Five Star® Status</span>
+                        <span class="feat-desc">免費升級至 Hertz Five Star® 高級會籍，享受專屬租車特權與車型升等。(需註冊)</span>
+                    </li>
+                    <li>
+                        <span class="feat-main">No Foreign Transaction Fees</span>
+                        <span class="feat-desc">無境外交易手續費，出國旅遊或跨國網購刷卡無負擔。</span>
+                    </li>
+                    <li>
+                        <span class="feat-main">The Hotel Collection</span>
+                        <span class="feat-desc">透過 AmexTravel 預訂合作酒店連續入住兩晚以上，可享房型升等 (視房態而定) 及 $100 美元飯店體驗額度。</span>
+                    </li>
+                    <li>
+                        <span class="feat-main">Trip Delay Insurance</span>
+                        <span class="feat-desc">行程延誤險：使用此卡支付來回全額票價，若因保險涵蓋原因延誤超過 12 小時，最高可獲理賠。</span>
+                    </li>
+                    <li>
+                        <span class="feat-main">Baggage Insurance Plan</span>
+                        <span class="feat-desc">行李保險：搭乘飛機、火車等公共交通工具且使用此卡支付全額票價，行李遺失、損壞或被盜可獲理賠。</span>
+                    </li>
+                    <li>
+                        <span class="feat-main">Car Rental Loss and Damage Insurance</span>
+                        <span class="feat-desc">租車碰撞險：附帶次級租車保險 (CDW)，並可選擇付費註冊 Premium Car Rental Protection 升級為主要理賠 (Primary Coverage)。</span>
+                    </li>
+                    <li>
+                        <span class="feat-main">Purchase Protection</span>
+                        <span class="feat-desc">購物保護：使用此卡購買的商品在 90 天內意外損壞或被盜可獲理賠 (每件最高 $10,000，每年最高 $50,000)。</span>
+                    </li>
+                    <li>
+                        <span class="feat-main">Extended Warranty</span>
+                        <span class="feat-desc">延長保固：為製造商原廠保固 (5年內) 的指定美國境內商品，額外延長一年的保固期。</span>
+                    </li>
+                    <li>
+                        <span class="feat-main">Venue Collection &amp; Amex Special Ticket Access</span>
+                        <span class="feat-desc">專屬活動門票預購權，以及在指定體育場館享受專屬通道或餐飲折扣 (指定消費可獲 10% 報銷，每年最高 $250)。</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 相容性結構：保留原來的展開折疊功能按鈕與邏輯，避免任何 JS 錯誤 -->
+            <div id="more-benefits-wrapper" style="display: none;">
+                <!-- 保持結構為空，因為所有福利都已經放到上面的 Tab 中展示了，但保留 DOM 以防原先的 WP 結構依賴此 ID -->
+            </div>
+            <div class="toggle-btn-container" style="display: none;">
+                <button id="toggle-benefits-btn" class="toggle-benefits-btn">
+                    Show All Benefits <span>(顯示所有福利)</span>
+                </button>
+            </div>
+
+            <!-- 常見問答 (FAQ Accordion) -->
+            <div class="faq-section">
+                <h2 class="faq-title">常見問答與用卡訣竅</h2>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <span>這張卡高達 $325 美元的年費划算嗎？</span>
+                            <span class="faq-icon">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                金卡年費為 $325 美元，但它每年提供了 $120 的 Uber Cash、$120 的餐飲消費報銷、$100 的 Resy 餐廳報銷以及 $84 的 Dunkin' 報銷，總福利報銷額度高達 $424 美元。如果您日常本身就會使用這些平台，光是福利本身就已經大於年費，等於是「倒賺」。
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <span>如何最優化兌換 Membership Rewards (MR) 點數？</span>
+                            <span class="faq-icon">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                MR 點數的最佳玩法是將其轉入合作航空公司合作夥伴（如全日空 ANA、新加坡航空、國泰航空等）。例如，轉入 ANA 可以用大約 60,000 到 90,000 點數兌換中美或美歐的商務艙機票，此時點數的實際價值可以輕鬆放大到 2.0¢/點以上。
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <span>開卡挑戰消費的 $8,000 該如何安全刷滿？</span>
+                            <span class="faq-icon">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                您可以在 6 個月內透過日常的房租、保險費、超市採購、餐廳聚餐或家庭大型支出來刷卡。請避免使用涉嫌套現或代刷的途徑，以確保能夠順利拿到開卡獎勵積分。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        
+    </div>
+
+    <!-- 頁尾免責聲明 -->
+    <div class="page-disclaimer">
+        <strong>Advertiser Disclosure:</strong> The information for the American Express® Gold Card has been collected independently by Caylet.com. The card details on this page have not been reviewed or provided by the card issuer. Please review rates and fees on the issuer's official site.<br>
+        <strong>Benefit Disclaimer:</strong> Terms, conditions, and limitations apply to all benefits listed above. Some benefits require enrollment. Coverage for travel and purchase protections is provided by New Hampshire Insurance Company, an AIG Company.<br><br>
+        免責聲明：本頁面之信用卡資訊由 Caylet.com 獨立收集，尚未經發卡機構審核或提供。上述所有福利皆受官方條款限制，部分權益需提前註冊。保險相關條款請參閱美國運通官方協議。
+    </div>
+
+</div>
+
+<!-- 手機端底部懸浮申請欄 -->
+<div class="sticky-footer-cta" id="sticky-cta">
+    <div class="sticky-card-info">
+        <img src="https://caylet.com/wp-content/uploads/2026/01/american-express-gold-card.png" class="sticky-card-img" alt="Amex Gold">
+        <div class="sticky-offer-text">
+            <span class="sticky-title">Amex Gold Card</span>
+            <span class="sticky-offer" id="dom-sticky-offer">開卡禮高達 100k 點數</span>
+        </div>
+    </div>
+    <a href="https://caylet.com/all-amex-cards" class="sticky-apply-btn dynamic-apply-link" target="_blank" rel="noopener noreferrer">
+        立即申請
+    </a>
+</div>
+
+<script>
+    // 全局動態卡片數據變量 (預設為備用靜態數據)
+    let cardData = {
+        current_offer: {
+            points: 100000,
+            spend_requirement_usd: 8000,
+            timeframe_months: 6
+        },
+        financials: {
+            annual_fee_usd: 325,
+            apr_min: 19.49,
+            apr_max: 28.49
+        },
+        multipliers: {
+            dining: 4,
+            grocery: 4,
+            flights: 3,
+            prepaid_hotels: 5,
+            base: 1
+        },
+        apply_link: "https://caylet.com/out/amex-gold-referral"
+    };
+
+    let valuationRate = 2.0; // 預設 2.0 cents/point
+    const API_URL = "https://raw.githubusercontent.com/AidenKwok98/us_credit_card_database/main/data/cards.json";
+
+    async function fetchCardData() {
+        try {
+            const response = await fetch(API_URL);
+            if (!response.ok) throw new Error("Network response was not ok");
+            const data = await response.json();
+            const amexGold = data.cards.find(card => card.card_id === "amex_gold");
+            if (amexGold) {
+                cardData = amexGold;
+                updateDynamicDOM();
+                calculatePoints();
+            }
+        } catch (error) {
+            console.error("Failed to fetch card data dynamically, using fallback values:", error);
+            updateDynamicDOM();
+            calculatePoints();
+        }
+    }
+
+    function updateDynamicDOM() {
+        const { current_offer, financials, multipliers, apply_link } = cardData;
+        const points = current_offer.points || 100000;
+        const spend = current_offer.spend_requirement_usd || 8000;
+        const months = current_offer.timeframe_months || 6;
+        const fee = financials.annual_fee_usd || 325;
+        const aprMin = financials.apr_min || 19.49;
+        const aprMax = financials.apr_max || 28.49;
+        
+        const multDining = multipliers.dining || 4;
+        const multGrocery = multipliers.grocery || 4;
+        const multFlights = multipliers.flights || 3;
+        const multHotels = multipliers.prepaid_hotels || 5;
+        const multBase = multipliers.base || 1;
+
+        // 1. 年費與APR
+        const feeEl = document.getElementById("dom-annual-fee");
+        if (feeEl) feeEl.innerText = `$${fee}`;
+        const aprEl = document.getElementById("dom-apr");
+        if (aprEl) aprEl.innerText = `${aprMin}% - ${aprMax}%`;
+
+        // 2. 申請連結
+        document.querySelectorAll('.dynamic-apply-link').forEach(el => {
+            el.href = apply_link;
+        });
+
+        // 3. 開卡禮標題與條款
+        const bonusTitleEnEl = document.getElementById("dom-bonus-title-en");
+        if (bonusTitleEnEl) {
+            bonusTitleEnEl.innerText = `Earn as high as ${points.toLocaleString()} Membership Rewards® Points`;
+        }
+        const bonusTitleCnEl = document.getElementById("dom-bonus-title-cn");
+        if (bonusTitleCnEl) {
+            bonusTitleCnEl.innerText = `開卡獎勵：最高可獲 ${points.toLocaleString()} MR 積分`;
+        }
+        const bonusTermsEl = document.getElementById("dom-bonus-terms");
+        if (bonusTermsEl) {
+            bonusTermsEl.innerHTML = `After you spend $${spend.toLocaleString()} in purchases on your new Card within the first ${months} months of Card Membership. Welcome offers vary and you may not be eligible for an offer.<br><span style="color:#94a3b8;">(首 ${months} 個月內消費滿 $${spend.toLocaleString()} 美元。開卡獎勵因人而異，視具體資格而定，請以官網為準)</span>`;
+        }
+
+        // 4. 計算器相關標籤
+        const calcTotalLabelEl = document.getElementById("dom-calc-total-label");
+        if (calcTotalLabelEl) {
+            calcTotalLabelEl.innerText = `首年總點數 (含 ${points.toLocaleString()} 迎新禮)`;
+        }
+        const stickyOfferEl = document.getElementById("dom-sticky-offer");
+        if (stickyOfferEl) {
+            const pointsK = Math.round(points / 1000);
+            stickyOfferEl.innerText = `開卡禮高達 ${pointsK}k 點數`;
+        }
+
+        // 5. 計算器滑桿標籤
+        const lblDining = document.getElementById("label-dining");
+        if (lblDining) lblDining.innerText = `全球餐廳消費 (${multDining}x 積分)`;
+        const lblSupermarket = document.getElementById("label-supermarket");
+        if (lblSupermarket) lblSupermarket.innerText = `美國超市消費 (${multGrocery}x 積分)`;
+        const lblFlights = document.getElementById("label-flights");
+        if (lblFlights) lblFlights.innerText = `購買機票消費 (${multFlights}x 積分)`;
+        const lblHotels = document.getElementById("label-hotels");
+        if (lblHotels) lblHotels.innerText = `預付酒店消費 (${multHotels}x 積分)`;
+        const lblOthers = document.getElementById("label-others");
+        if (lblOthers) lblOthers.innerText = `其他日常消費 (${multBase}x 積分)`;
+
+        // 6. 對比表格
+        const tblDining = document.getElementById("table-dining-highlight");
+        if (tblDining) {
+            tblDining.innerHTML = `<span class="check-icon">✓</span>全球餐廳 ${multDining}x 積分 (最高約 ${multDining * 2}% 回饋)`;
+        }
+        const tblGrocery = document.getElementById("table-grocery-highlight");
+        if (tblGrocery) {
+            tblGrocery.innerHTML = `<span class="check-icon">✓</span>美國超市 ${multGrocery}x 積分 (最高約 ${multGrocery * 2}% 回饋)`;
+        }
+
+        // 7. Tabs分頁福利描述
+        const tabDiningTitle = document.getElementById("tab-dining-title");
+        if (tabDiningTitle) tabDiningTitle.innerText = `${multDining}X Points on Restaurants Worldwide`;
+        const tabDiningDesc = document.getElementById("tab-dining-desc");
+        if (tabDiningDesc) tabDiningDesc.innerText = `全球餐廳消費享 ${multDining} 倍 MR 積分 (每個日曆年上限 $50,000 美元消費，超過後為 1 倍)。`;
+
+        const tabGroceryTitle = document.getElementById("tab-grocery-title");
+        if (tabGroceryTitle) tabGroceryTitle.innerText = `${multGrocery}X Points at U.S. Supermarkets`;
+        const tabGroceryDesc = document.getElementById("tab-grocery-desc");
+        if (tabGroceryDesc) tabGroceryDesc.innerText = `美國境內超市消費享 ${multGrocery} 倍 MR 積分 (每個日曆年上限 $25,000 美元消費，超過後為 1 倍)。`;
+
+        const tabHotelsTitle = document.getElementById("tab-hotels-title");
+        if (tabHotelsTitle) tabHotelsTitle.innerText = `${multHotels}X Points on Prepaid Hotels`;
+        const tabHotelsDesc = document.getElementById("tab-hotels-desc");
+        if (tabHotelsDesc) tabHotelsDesc.innerText = `透過 AmexTravel.com 或 Amex Travel App 預訂的預付費飯店可享 ${multHotels} 倍 MR 積分。`;
+
+        const tabFlightsTitle = document.getElementById("tab-flights-title");
+        if (tabFlightsTitle) tabFlightsTitle.innerText = `${multFlights}X Points on Flights`;
+        const tabFlightsDesc = document.getElementById("tab-flights-desc");
+        if (tabFlightsDesc) tabFlightsDesc.innerText = `直接向航空公司或透過 AmexTravel.com 預訂的機票可享 ${multFlights} 倍 MR 積分。`;
+
+        const tabOthersTitle = document.getElementById("tab-others-title");
+        if (tabOthersTitle) tabOthersTitle.innerText = `${multBase}X Points on All Other Purchases`;
+        const tabOthersDesc = document.getElementById("tab-others-desc");
+        if (tabOthersDesc) tabOthersDesc.innerText = `所有其他符合條件的日常消費均享 ${multBase} 倍 MR 積分。`;
+    }
+
+    function setValuation(rate) {
+        valuationRate = rate;
+        document.getElementById('btn-val-expert').classList.toggle('active', rate === 2.0);
+        document.getElementById('btn-val-standard').classList.toggle('active', rate === 1.0);
+        calculatePoints();
+    }
+
+    function calculatePoints() {
+        const dining = parseFloat(document.getElementById('slider-dining').value);
+        const supermarket = parseFloat(document.getElementById('slider-supermarket').value);
+        const flights = parseFloat(document.getElementById('slider-flights').value);
+        const hotels = parseFloat(document.getElementById('slider-hotels').value);
+        const others = parseFloat(document.getElementById('slider-others').value);
+
+        // 更新顯示的數值
+        document.getElementById('val-dining').innerText = `$${dining}/月`;
+        document.getElementById('val-supermarket').innerText = `$${supermarket}/月`;
+        document.getElementById('val-flights').innerText = `$${flights}/月`;
+        document.getElementById('val-hotels').innerText = `$${hotels}/月`;
+        document.getElementById('val-others').innerText = `$${others}/月`;
+
+        const { current_offer, financials, multipliers } = cardData;
+        const pointsWelcome = current_offer.points || 100000;
+        const fee = financials.annual_fee_usd || 325;
+        const multDining = multipliers.dining || 4;
+        const multGrocery = multipliers.grocery || 4;
+        const multFlights = multipliers.flights || 3;
+        const multHotels = multipliers.prepaid_hotels || 5;
+        const multBase = multipliers.base || 1;
+
+        // 點數回饋計算 (Amex Gold 上限規則處理)
+        const annualDining = Math.min(dining * 12, 50000);
+        const extraDining = Math.max(0, (dining * 12) - 50000);
+        
+        const annualSupermarket = Math.min(supermarket * 12, 25000);
+        const extraSupermarket = Math.max(0, (supermarket * 12) - 25000);
+
+        const diningPoints = (annualDining * multDining) + extraDining;
+        const supermarketPoints = (annualSupermarket * multGrocery) + extraSupermarket;
+        const flightPoints = flights * 12 * multFlights; // 機票 multFlights x
+        const hotelPoints = hotels * 12 * multHotels;   // 預付酒店 multHotels x
+        const otherPoints = others * 12 * multBase;
+
+        const yearlySpendingPoints = Math.round(diningPoints + supermarketPoints + flightPoints + hotelPoints + otherPoints);
+        const totalPointsYear1 = yearlySpendingPoints + pointsWelcome;
+        
+        const totalValueUSD = Math.round((totalPointsYear1 * (valuationRate / 100)) - fee); // 扣除年費
+
+        // 渲染結果
+        document.getElementById('result-points-yearly').innerHTML = `${yearlySpendingPoints.toLocaleString()} <span>Points/年</span>`;
+        document.getElementById('result-points-total').innerHTML = `${totalPointsYear1.toLocaleString()} <span>Points</span>`;
+        
+        if (totalValueUSD >= 0) {
+            document.getElementById('result-usd-value').innerHTML = `+$${totalValueUSD.toLocaleString()} <span>USD</span>`;
+            document.getElementById('result-usd-value').style.color = '#ffffff';
+        } else {
+            document.getElementById('result-usd-value').innerHTML = `-$${Math.abs(totalValueUSD).toLocaleString()} <span>USD</span>`;
+            document.getElementById('result-usd-value').style.color = '#ef4444';
+        }
+    }
+
+    // 綁定計算器滑動事件
+    const sliders = ['slider-dining', 'slider-supermarket', 'slider-flights', 'slider-hotels', 'slider-others'];
+    sliders.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', calculatePoints);
+    });
+
+    // 權益 Tab 切換邏輯
+    function switchTab(btnElement, tabId) {
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        document.querySelectorAll('.tab-content-panel').forEach(panel => {
+            panel.classList.remove('active');
+        });
+
+        // 激活當前按鈕與面板
+        btnElement.classList.add('active');
+        const tabEl = document.getElementById(tabId);
+        if (tabEl) tabEl.classList.add('active');
+    }
+
+    // FAQ 摺疊邏輯
+    function toggleFaq(element) {
+        const item = element.parentElement;
+        const answer = item.querySelector('.faq-answer');
+        
+        // 關閉其他 FAQ 項目
+        document.querySelectorAll('.faq-item').forEach(otherItem => {
+            if (otherItem !== item && otherItem.classList.contains('active')) {
+                otherItem.classList.remove('active');
+                otherItem.querySelector('.faq-answer').style.maxHeight = '0';
+            }
+        });
+
+        item.classList.toggle('active');
+        if (item.classList.contains('active')) {
+            answer.style.maxHeight = answer.scrollHeight + 'px';
+        } else {
+            answer.style.maxHeight = '0';
+        }
+    }
+
+    // 手機端底部懸浮 CTA 顯示/隱藏邏輯
+    window.addEventListener('scroll', function() {
+        const stickyCta = document.getElementById('sticky-cta');
+        const heroApplyBtn = document.getElementById('hero-apply-btn');
+        if (!stickyCta || !heroApplyBtn) return;
+        const heroApplyRect = heroApplyBtn.getBoundingClientRect();
+
+        // 當首屏的申請按鈕滾動出螢幕後，顯示底部懸浮欄
+        if (heroApplyRect.bottom < 0) {
+            stickyCta.classList.add('visible');
+        } else {
+            stickyCta.classList.remove('visible');
+        }
+    });
+
+    // 初始化
+    document.addEventListener("DOMContentLoaded", function() {
+        fetchCardData();
+    });
+</script>
+<!-- /wp:html -->
