@@ -1,0 +1,63 @@
+{
+    "scraped_at": "2026-06-17T01:37:47.300227",
+    "cards": [
+        {
+            "bank": "Chase",
+            "card_id": "chase_sapphire_preferred",
+            "card_name": "Chase Sapphire Preferred",
+            "credits": [
+                "$100 Chase Travel Hotel Credit",
+                "Global Entry or TSA PreCheck® or NEXUS Application Fee credit (up to $120 every four years)",
+                "Complimentary Apple TV (1 year)",
+                "Complimentary DashPass membership",
+                "$10 monthly DoorDash credit"
+            ],
+            "current_offer": {
+                "points": 100000,
+                "spend_requirement_usd": 5000,
+                "timeframe_months": 3
+            },
+            "financials": {
+                "annual_fee_usd": 95,
+                "apr_max": 27.49,
+                "apr_min": 19.24,
+                "foreign_transaction_fee_percent": 0.0
+            },
+            "multipliers": {
+                "all_other_purchases": 1,
+                "chase_travel": 5,
+                "dining": 3,
+                "gas_ev_vacation": 3,
+                "other_travel": 2,
+                "streaming_online_grocery": 3
+            },
+            "last_updated": "2026-06-17T01:37:47.300039Z",
+            "apply_link": "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred"
+        },
+        {
+            "card_id": "amex_gold",
+            "bank": "American Express",
+            "card_name": "American Express Gold Card",
+            "current_offer": {
+                "points": 100000,
+                "spend_requirement_usd": 8000,
+                "timeframe_months": 6
+            },
+            "financials": {
+                "annual_fee_usd": 325,
+                "apr_min": 19.49,
+                "apr_max": 28.49,
+                "foreign_transaction_fee_percent": 0.0
+            },
+            "multipliers": {
+                "dining": 4,
+                "grocery": 4,
+                "flights": 3,
+                "prepaid_hotels": 5,
+                "base": 1
+            },
+            "last_updated": "2026-06-17T01:37:34.920997Z",
+            "apply_link": "https://caylet.com/out/amex-gold-referral"
+        }
+    ]
+}
